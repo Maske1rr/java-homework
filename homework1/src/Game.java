@@ -28,6 +28,7 @@ public class Game {
 		}
 		String category = dict.getRandomCategory(diff);
 		String secret = dict.getRandomWord(diff, category);
+		String secretLower = secret.toLowerCase();
 		int maxAttempts = GameConfig.attemptsFor(diff);
 
 		// вывод выпавшей категории и сложности игровой сессии
@@ -50,8 +51,8 @@ public class Game {
 		// основной цикл логики игры
 		while (wrongGuesses.size() < maxAttempts) {
 			boolean allGuessed = true;
-			for (int i = 0; i < secret.length(); i++) {
-				char ch = secret.charAt(i);
+			for (int i = 0; i < secretLower.length(); i++) {
+				char ch = secretLower.charAt(i);
 				if (ch == ' '){
 					continue;
 				}
@@ -77,7 +78,7 @@ public class Game {
 				continue;
 			}
 			// проверка, есть ли буква в загаданном слове по индексу
-			if (secret.indexOf(guess) > -1) {
+			if (secretLower.indexOf(guess) > -1) {
 				correctGuesses.add(guess);
 			}
 			else {
