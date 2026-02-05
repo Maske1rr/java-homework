@@ -1,10 +1,8 @@
-
+// запуск игры
 public class Main {
+    // так как этот класс запускает все, то передаем аргументы в виде массива строк (аргументы командной строки)
     public static void main(String[] args) {
-        System.out.printf("Hello and welcome!\n");
-
-        for (int i = 1; i <= 5; i++) {
-            System.out.println("i = " + i);
-        }
+        // создаем игру и запускаем интерактивный режим сразу по заданию
+        new Game().playInteractive();
     }
 }
