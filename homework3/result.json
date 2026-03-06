@@ -1,0 +1,1 @@
+{"files": ["test.log"],"totalRequestsCount":1,"responseSizeInBytes":{"average":512.0,"max":512,"p95":512.00},"resources":[{"resource":"/api/users","totalRequestsCount":1}],"responseCodes":[{"code":201,"totalResponsesCount":1}],"requestsPerDate":[{"date":"2015-05-18","weekday":"MONDAY","totalRequestsCount":1,"totalRequestsPercentage":100.00} ]}
