@@ -1,20 +1,20 @@
-import cli.CliHandler;
-import cli.ExitCode;
-import exception.FileAccessException;
-import exception.InvalidArgumentException;
-import file.FileCollector;
-import file.FileValidator;
-import file.OutputFileHandler;
-import parser.LogProcessor;
-import parser.NginxLogParser;
-import filter.DateRangeFilter;
-import analyzer.StatisticsCollector;
-import reporter.ReportGenerator;
-import reporter.formatters.JsonFormatter;
-import reporter.formatters.MarkdownFormatter;
+import cli.CliHandler; // обработка параметров командной строки
+import cli.ExitCode; // коды возврата (0,1,2)
+import exception.FileAccessException; // ошибки доступа к файлам
+import exception.InvalidArgumentException; // неверные аргументы
+import file.FileCollector; // сбор файлов по паттерну
+import file.FileValidator; // проверка файлов
+import file.OutputFileHandler; // проверка и запись выходного файла
+import parser.LogProcessor; // обработка логов (читает файл)
+import parser.NginxLogParser; // парсит одну строку лога
+import filter.DateRangeFilter; // фильтр по датам
+import analyzer.StatisticsCollector; // сбор статистики
+import reporter.ReportGenerator; // генерация отчета
+import reporter.formatters.JsonFormatter; // JSON форматер
+import reporter.formatters.MarkdownFormatter; // MD форматер
 
-import java.nio.file.Path;
-import java.util.List;
+import java.nio.file.Path;   // путь к файлу
+import java.util.List;       // список
 
 public class Main{
     public static void main(String[] args){
