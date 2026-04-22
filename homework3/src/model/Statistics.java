@@ -12,7 +12,7 @@ public class Statistics{
     private final Map<String, Integer> resourceCounts = new HashMap<>();
     private final Map<LocalDate, Integer> requestsByDate = new HashMap<>();
 
-    public synchronized void add(int bytes, int status, String resource, LocalDate date){
+    public void add(int bytes, int status, String resource, LocalDate date){
         totalRequests++;
         sumBytes += bytes;
         allBytes.add(bytes);

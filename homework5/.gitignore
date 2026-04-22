@@ -1,0 +1,5 @@
+*.class
+result.png
+*.log
+/tmp/
+/out/

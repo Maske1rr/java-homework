@@ -111,11 +111,10 @@ public class CliHandler{
     }
     public java.time.LocalDate getFrom(){
         return from;
-    }
+    } 
     public java.time.LocalDate getTo(){
         return to;
     }
-    @Override
     public String toString(){
         return "CliHandler{" + "path='" + pathPattern + '\'' + ", format='" + format + '\'' + ", output='" + outputFile + '\'' + ", from=" + from + ", to=" + to + '}';
     }
