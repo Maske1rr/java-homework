@@ -8,7 +8,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// Класс для хранения параметров конфигурации
 public class Config {
     public int width = 800;
     public int height = 600;
@@ -16,11 +15,7 @@ public class Config {
     public String outputPath = "flame.png";
     public int threads = 4;
     public long seed = 12345L;
-
-    // Список аффинных преобразований
     public List<AffineTransform> affineParams = new ArrayList<>();
-
-    // Словарь вариаций и их весов
     public Map<VariationType, Double> variations = new HashMap<>();
 
     public Config() {
