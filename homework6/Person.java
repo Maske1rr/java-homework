@@ -27,7 +27,6 @@ public class Person {
         return age;
     }
     
-    // Сеттеры
     public void setId(int id) {
         this.id = id;
     }
