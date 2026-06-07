@@ -25,7 +25,7 @@ public class Main {
             System.out.println(id3);
         }
         catch (Exception e) {
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 
