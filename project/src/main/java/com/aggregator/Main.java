@@ -6,7 +6,6 @@ import com.aggregator.api.Parser;
 import com.aggregator.export.ExportService;
 import com.aggregator.repository.DatabaseManager;
 import com.aggregator.repository.VacancyRepository;
-import com.aggregator.scheduler.UpdateScheduler;
 import com.aggregator.service.VacancyService;
 import com.aggregator.ui.ConsoleUI;
 
@@ -22,9 +21,8 @@ public class Main {
         );
         VacancyService service = new VacancyService(parsers, repository);
         ExportService exportService = new ExportService();
-        UpdateScheduler scheduler   = new UpdateScheduler(service, 30);
 
-        ConsoleUI ui = new ConsoleUI(service, exportService, scheduler);
+        ConsoleUI ui = new ConsoleUI(service, exportService);
         ui.start();
         db.close();
     }

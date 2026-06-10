@@ -8,9 +8,11 @@ import java.util.ArrayList;
 import java.util.List;
 public class VacancyRepository {
 
-    private final Connection connection;
+    private final DatabaseManager databaseManager;
+    private Connection connection;
 
     public VacancyRepository(DatabaseManager databaseManager) {
+        this.databaseManager = databaseManager;
         this.connection = databaseManager.getConnection();
     }
 
@@ -85,6 +87,11 @@ public class VacancyRepository {
             System.err.println("Ошибка подсчёта: " + e.getMessage());
             return 0;
         }
+    }
+
+    public void clearDatabase() {
+        databaseManager.clearDatabase();
+        connection = databaseManager.getConnection();
     }
 
     private List<Vacancy> runQuery(String sql) {

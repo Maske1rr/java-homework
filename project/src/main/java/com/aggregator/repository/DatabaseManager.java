@@ -1,5 +1,6 @@
 package com.aggregator.repository;
 
+import java.io.File;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -40,6 +41,33 @@ public class DatabaseManager {
             stmt.execute("PRAGMA journal_mode=WAL");
         }
     }
+
+    public synchronized void clearDatabase() {
+        try {
+            if (connection != null && !connection.isClosed()) {
+                connection.close();
+            }
+            deleteDatabaseFiles();
+            connection = DriverManager.getConnection(DB_URL);
+            createTables();
+        } catch (SQLException e) {
+            throw new RuntimeException("Ошибка очистки базы данных: " + e.getMessage(), e);
+        }
+    }
+
+    private void deleteDatabaseFiles() {
+        deleteIfExists("vacancies.db");
+        deleteIfExists("vacancies.db-wal");
+        deleteIfExists("vacancies.db-shm");
+    }
+
+    private void deleteIfExists(String path) {
+        File file = new File(path);
+        if (file.exists() && !file.delete()) {
+            throw new RuntimeException("Не удалось удалить файл базы данных: " + path);
+        }
+    }
+
     public Connection getConnection() {
         return connection;
     }

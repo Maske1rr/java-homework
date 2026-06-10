@@ -37,4 +37,5 @@ public class VacancyService {
     public List<Vacancy> searchByKeyword(String kw)    { return repository.findByKeyword(kw); }
     public List<Vacancy> filterBySource(String source) { return repository.findBySource(source); }
     public int getTotalCount()                         { return repository.count(); }
+    public void clearDatabase()                        { repository.clearDatabase(); }
 }

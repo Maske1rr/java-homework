@@ -1,4 +1,4 @@
-package com.aggregator.parser;
+package com.aggregator.api;
 
 import com.aggregator.model.Vacancy;
 import org.w3c.dom.Document;

@@ -2,7 +2,6 @@ package com.aggregator.ui;
 
 import com.aggregator.export.ExportService;
 import com.aggregator.model.Vacancy;
-import com.aggregator.scheduler.UpdateScheduler;
 import com.aggregator.service.VacancyService;
 
 import java.util.List;
@@ -11,15 +10,13 @@ public class ConsoleUI {
 
     private final VacancyService vacancyService;
     private final ExportService exportService;
-    private final UpdateScheduler scheduler;
     private final Scanner scanner;
 
     private String lastKeyword = "Java";
 
-    public ConsoleUI(VacancyService service, ExportService exportService, UpdateScheduler scheduler) {
+    public ConsoleUI(VacancyService service, ExportService exportService) {
         this.vacancyService = service;
         this.exportService  = exportService;
-        this.scheduler      = scheduler;
         this.scanner        = new Scanner(System.in);
     }
 
@@ -38,9 +35,8 @@ public class ConsoleUI {
                 case "3"  -> handleSearch();
                 case "4"  -> handleFilterBySource();
                 case "5"  -> handleExport();
-                case "6"  -> handleAutoUpdate();
+                case "6"  -> handleClearDatabase();
                 case "0"  -> {
-                    scheduler.stop();
                     System.out.println("До свидания!");
                     return;
                 }
@@ -58,8 +54,7 @@ public class ConsoleUI {
         System.out.println(" 3.  Поиск по ключевому слову");
         System.out.println(" 4.  Фильтр по источнику (hh / habr)");
         System.out.println(" 5.  Экспорт (CSV / JSON)");
-        System.out.printf(" 6.  Автообновление [%s]%n",
-            scheduler.isRunning() ? "ВКЛЮЧЕНО ✓" : "ВЫКЛЮЧЕНО");
+        System.out.println(" 6.  Очистить базу данных");
         System.out.println(" 0.  Выход");
         System.out.print("Выбор: ");
     }
@@ -112,15 +107,15 @@ public class ConsoleUI {
         if (file != null) System.out.println("Файл сохранён: " + file);
     }
 
-    private void handleAutoUpdate() {
-        if (scheduler.isRunning()) {
-            scheduler.stop();
-        } else {
-            System.out.printf("Запрос для автообновления [%s]: ", lastKeyword);
-            String input = scanner.nextLine().trim();
-            if (!input.isBlank()) lastKeyword = input;
-            scheduler.start(lastKeyword);
+    private void handleClearDatabase() {
+        System.out.print("Очистить базу данных полностью? (y/n): ");
+        String answer = scanner.nextLine().trim();
+        if (!answer.equalsIgnoreCase("y") && !answer.equalsIgnoreCase("yes")) {
+            System.out.println("Отменено");
+            return;
         }
+        vacancyService.clearDatabase();
+        System.out.println("База данных очищена");
     }
 
     private void printVacancies(List<Vacancy> vacancies) {
