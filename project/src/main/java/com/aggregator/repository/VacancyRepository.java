@@ -62,20 +62,6 @@ public class VacancyRepository {
         return result;
     }
 
-    public List<Vacancy> findByCity(String city) {
-        String sql = "SELECT * FROM vacancies WHERE LOWER(city) LIKE ? ORDER BY published_date DESC";
-        List<Vacancy> result = new ArrayList<>();
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, "%" + city.toLowerCase() + "%");
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) result.add(mapRow(rs));
-            }
-        } catch (SQLException e) {
-            System.err.println("Ошибка фильтрации по городу: " + e.getMessage());
-        }
-        return result;
-    }
-
     public List<Vacancy> findBySource(String source) {
         String sql = "SELECT * FROM vacancies WHERE source = ? ORDER BY published_date DESC";
         List<Vacancy> result = new ArrayList<>();
@@ -88,18 +74,6 @@ public class VacancyRepository {
             System.err.println("Ошибка фильтрации по источнику: " + e.getMessage());
         }
         return result;
-    }
-
-    public int deleteOlderThan(int days) {
-        LocalDate cutoff = LocalDate.now().minusDays(days);
-        String sql = "DELETE FROM vacancies WHERE published_date < ? AND published_date IS NOT NULL";
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, cutoff.toString());
-            return stmt.executeUpdate();
-        } catch (SQLException e) {
-            System.err.println("Ошибка удаления: " + e.getMessage());
-            return 0;
-        }
     }
 
     public int count() {

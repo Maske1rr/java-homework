@@ -6,7 +6,6 @@ import com.aggregator.scheduler.UpdateScheduler;
 import com.aggregator.service.VacancyService;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Scanner;
 public class ConsoleUI {
 
@@ -37,19 +36,15 @@ public class ConsoleUI {
                 case "1"  -> handleFetch();
                 case "2"  -> handleShowAll();
                 case "3"  -> handleSearch();
-                case "4"  -> handleFilterByCity();
-                case "5"  -> handleFilterBySource();
-                case "6"  -> handleSort();
-                case "7"  -> handleExport();
-                case "8"  -> handleStatistics();
-                case "9"  -> handleAutoUpdate();
-                case "10" -> handleDeleteOld();
+                case "4"  -> handleFilterBySource();
+                case "5"  -> handleExport();
+                case "6"  -> handleAutoUpdate();
                 case "0"  -> {
                     scheduler.stop();
                     System.out.println("До свидания!");
                     return;
                 }
-                default -> System.out.println("Введите число от 0 до 10");
+                default -> System.out.println("Введите число от 0 до 6");
             }
         }
     }
@@ -61,14 +56,10 @@ public class ConsoleUI {
         System.out.println(" 1.  Загрузить вакансии с сайтов");
         System.out.println(" 2.  Показать все вакансии");
         System.out.println(" 3.  Поиск по ключевому слову");
-        System.out.println(" 4.  Фильтр по городу");
-        System.out.println(" 5.  Фильтр по источнику (hh / habr)");
-        System.out.println(" 6.  Сортировка");
-        System.out.println(" 7.  Экспорт (CSV / JSON)");
-        System.out.println(" 8.  Статистика");
-        System.out.printf(" 9.  Автообновление [%s]%n",
+        System.out.println(" 4.  Фильтр по источнику (hh / habr)");
+        System.out.println(" 5.  Экспорт (CSV / JSON)");
+        System.out.printf(" 6.  Автообновление [%s]%n",
             scheduler.isRunning() ? "ВКЛЮЧЕНО ✓" : "ВЫКЛЮЧЕНО");
-        System.out.println(" 10. Удалить устаревшие вакансии");
         System.out.println(" 0.  Выход");
         System.out.print("Выбор: ");
     }
@@ -94,13 +85,6 @@ public class ConsoleUI {
         printVacancies(vacancyService.searchByKeyword(keyword));
     }
 
-    private void handleFilterByCity() {
-        System.out.print("Город: ");
-        String city = scanner.nextLine().trim();
-        if (city.isBlank()) { System.out.println("Введите город"); return; }
-        printVacancies(vacancyService.filterByCity(city));
-    }
-
     private void handleFilterBySource() {
         System.out.println("1. hh.ru   2. habr.career");
         System.out.print("Выбор: ");
@@ -110,19 +94,6 @@ public class ConsoleUI {
             default  -> { System.out.println("Неверный выбор"); yield null; }
         };
         if (source != null) printVacancies(vacancyService.filterBySource(source));
-    }
-
-    private void handleSort() {
-        System.out.println("1. Зарплата ↑   2. Зарплата ↓   3. Дата (новые)   4. Дата (старые)");
-        System.out.print("Выбор: ");
-        List<Vacancy> sorted = switch (scanner.nextLine().trim()) {
-            case "1" -> vacancyService.sortBySalary(true);
-            case "2" -> vacancyService.sortBySalary(false);
-            case "3" -> vacancyService.sortByDate(false);
-            case "4" -> vacancyService.sortByDate(true);
-            default  -> { System.out.println("Неверный выбор"); yield null; }
-        };
-        if (sorted != null) printVacancies(sorted);
     }
 
     private void handleExport() {
@@ -141,22 +112,6 @@ public class ConsoleUI {
         if (file != null) System.out.println("Файл сохранён: " + file);
     }
 
-    private void handleStatistics() {
-        System.out.println("\n═══ СТАТИСТИКА ═══");
-        System.out.println("Всего вакансий: " + vacancyService.getTotalCount());
-
-        System.out.println("\nПо источникам:");
-        vacancyService.getStatsBySource().entrySet().stream()
-            .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-            .forEach(e -> System.out.println("  " + e.getKey() + ": " + e.getValue()));
-
-        System.out.println("\nТоп-10 городов:");
-        vacancyService.getStatsByCity().entrySet().stream()
-            .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
-            .limit(10)
-            .forEach(e -> System.out.println("  " + e.getKey() + ": " + e.getValue()));
-    }
-
     private void handleAutoUpdate() {
         if (scheduler.isRunning()) {
             scheduler.stop();
@@ -165,17 +120,6 @@ public class ConsoleUI {
             String input = scanner.nextLine().trim();
             if (!input.isBlank()) lastKeyword = input;
             scheduler.start(lastKeyword);
-        }
-    }
-
-    private void handleDeleteOld() {
-        System.out.print("Удалить вакансии старше N дней: ");
-        try {
-            int days = Integer.parseInt(scanner.nextLine().trim());
-            int deleted = vacancyService.deleteOlderThan(days);
-            System.out.println("Удалено: " + deleted + " вакансий");
-        } catch (NumberFormatException e) {
-            System.out.println("Введите целое число");
         }
     }
 
