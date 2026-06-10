@@ -8,9 +8,6 @@ import com.aggregator.service.VacancyService;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
-
-// ConsoleUI отвечает ТОЛЬКО за то что видит пользователь.
-// Никакой бизнес-логики — только вызов сервисов и форматирование вывода.
 public class ConsoleUI {
 
     private final VacancyService vacancyService;
@@ -18,7 +15,7 @@ public class ConsoleUI {
     private final UpdateScheduler scheduler;
     private final Scanner scanner;
 
-    private String lastKeyword = "Java"; // запоминаем для подсказки
+    private String lastKeyword = "Java";
 
     public ConsoleUI(VacancyService service, ExportService exportService, UpdateScheduler scheduler) {
         this.vacancyService = service;
@@ -27,7 +24,6 @@ public class ConsoleUI {
         this.scanner        = new Scanner(System.in);
     }
 
-    // Главный цикл: показываем меню → читаем ввод → выполняем → повторяем
     public void start() {
         System.out.println("╔══════════════════════════════╗");
         System.out.println("║      АГРЕГАТОР ВАКАНСИЙ      ║");
@@ -183,7 +179,6 @@ public class ConsoleUI {
         }
     }
 
-    // Выводит список вакансий в читаемом виде
     private void printVacancies(List<Vacancy> vacancies) {
         if (vacancies == null || vacancies.isEmpty()) {
             System.out.println("Вакансии не найдены");

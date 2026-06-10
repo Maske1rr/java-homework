@@ -8,8 +8,6 @@ import java.io.IOException;
 import java.util.List;
 
 public class ExportService {
-
-    // Экспорт в CSV: значения разделены запятыми, первая строка — заголовок
     public String exportToCsv(List<Vacancy> vacancies, String filename) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename))) {
             writer.write("ID,Название,Компания,Город,Зарплата от,Зарплата до,URL,Дата,Источник");
@@ -39,8 +37,6 @@ public class ExportService {
         }
     }
 
-    // Экспорт в JSON: строим строку вручную через StringBuilder.
-    // Не используем Gson — меньше зависимостей, проще объяснить.
     public String exportToJson(List<Vacancy> vacancies, String filename) {
         StringBuilder sb = new StringBuilder("[\n");
         for (int i = 0; i < vacancies.size(); i++) {
@@ -60,7 +56,6 @@ public class ExportService {
         }
     }
 
-    // Преобразует одну вакансию в JSON-объект
     private String toJsonObject(Vacancy v) {
         return String.format(
             """
@@ -87,7 +82,6 @@ public class ExportService {
         );
     }
 
-    // Оборачивает значение в кавычки если оно содержит запятую, перенос или кавычку
     private String safe(String value) {
         if (value == null) return "";
         if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
@@ -96,7 +90,6 @@ public class ExportService {
         return value;
     }
 
-    // Экранирует спецсимволы внутри JSON-строк
     private String escapeJson(String s) {
         if (s == null) return "";
         return s.replace("\\", "\\\\")

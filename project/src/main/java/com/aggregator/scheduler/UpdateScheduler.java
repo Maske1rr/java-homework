@@ -11,7 +11,7 @@ public class UpdateScheduler {
     private final VacancyService vacancyService;
     private final int intervalMinutes;
 
-    private ScheduledExecutorService executor; // null пока не запущен
+    private ScheduledExecutorService executor;
     private String keyword = "Java";
 
     public UpdateScheduler(VacancyService vacancyService, int intervalMinutes) {
@@ -26,11 +26,8 @@ public class UpdateScheduler {
         }
         this.keyword = searchKeyword;
 
-        // newSingleThreadScheduledExecutor создаёт один фоновый поток для задач по расписанию
         executor = Executors.newSingleThreadScheduledExecutor();
 
-        // scheduleAtFixedRate(задача, задержка до первого запуска, интервал, единица времени)
-        // Первый запуск через intervalMinutes, затем каждые intervalMinutes
         executor.scheduleAtFixedRate(
             this::runUpdate,
             intervalMinutes,
@@ -42,7 +39,6 @@ public class UpdateScheduler {
             + intervalMinutes + " мин. Запрос: \"" + keyword + "\"");
     }
 
-    // Этот метод выполняется в фоновом потоке — не в главном
     private void runUpdate() {
         System.out.println("\n[Авто] Обновляю вакансии: \"" + keyword + "\"");
         int newCount = vacancyService.fetchAndSave(keyword);
@@ -51,7 +47,7 @@ public class UpdateScheduler {
 
     public void stop() {
         if (executor != null && !executor.isShutdown()) {
-            executor.shutdown(); // завершаем текущую задачу и останавливаемся
+            executor.shutdown();
             System.out.println("Автообновление остановлено");
         }
     }

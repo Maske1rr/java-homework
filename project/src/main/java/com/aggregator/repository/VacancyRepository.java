@@ -6,20 +6,14 @@ import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-
-// Репозиторий: единственное место где есть SQL.
-// VacancyService работает с этим классом и не знает про SQL.
 public class VacancyRepository {
 
     private final Connection connection;
 
-    // Зависимость приходит через конструктор — это Dependency Injection
     public VacancyRepository(DatabaseManager databaseManager) {
         this.connection = databaseManager.getConnection();
     }
 
-    // INSERT OR IGNORE: если вакансия с таким URL уже есть — просто пропускаем.
-    // Возвращает 1 если вакансия новая, 0 если дубликат.
     public int save(Vacancy vacancy) {
         String sql = """
                 INSERT OR IGNORE INTO vacancies
@@ -30,7 +24,6 @@ public class VacancyRepository {
             stmt.setString(1, vacancy.getTitle());
             stmt.setString(2, vacancy.getCompany());
             stmt.setString(3, vacancy.getCity());
-            // setObject умеет передавать null — на случай если зарплата не указана
             stmt.setObject(4, vacancy.getSalaryFrom());
             stmt.setObject(5, vacancy.getSalaryTo());
             stmt.setString(6, vacancy.getDescription());
@@ -38,20 +31,17 @@ public class VacancyRepository {
             stmt.setString(8, vacancy.getPublishedDate() != null
                     ? vacancy.getPublishedDate().toString() : null);
             stmt.setString(9, vacancy.getSource());
-            return stmt.executeUpdate(); // 1 = сохранено, 0 = дубликат
+            return stmt.executeUpdate();
         } catch (SQLException e) {
             System.err.println("Ошибка сохранения: " + e.getMessage());
             return 0;
         }
     }
 
-    // Все вакансии — новые первые
     public List<Vacancy> findAll() {
         return runQuery("SELECT * FROM vacancies ORDER BY published_date DESC");
     }
 
-    // Поиск по ключевому слову в названии и описании
-    // LOWER + LIKE = регистронезависимый поиск
     public List<Vacancy> findByKeyword(String keyword) {
         String sql = """
                 SELECT * FROM vacancies
@@ -72,7 +62,6 @@ public class VacancyRepository {
         return result;
     }
 
-    // Фильтр по городу (частичное совпадение: "Москва" найдёт "Москва, Зеленоград")
     public List<Vacancy> findByCity(String city) {
         String sql = "SELECT * FROM vacancies WHERE LOWER(city) LIKE ? ORDER BY published_date DESC";
         List<Vacancy> result = new ArrayList<>();
@@ -87,7 +76,6 @@ public class VacancyRepository {
         return result;
     }
 
-    // Фильтр по источнику: "hh.ru" или "habr.career"
     public List<Vacancy> findBySource(String source) {
         String sql = "SELECT * FROM vacancies WHERE source = ? ORDER BY published_date DESC";
         List<Vacancy> result = new ArrayList<>();
@@ -102,12 +90,11 @@ public class VacancyRepository {
         return result;
     }
 
-    // Удаляет вакансии старше N дней. Дату отсечения считаем в Java, передаём как строку.
     public int deleteOlderThan(int days) {
         LocalDate cutoff = LocalDate.now().minusDays(days);
         String sql = "DELETE FROM vacancies WHERE published_date < ? AND published_date IS NOT NULL";
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, cutoff.toString()); // ISO формат: "2025-01-15"
+            stmt.setString(1, cutoff.toString());
             return stmt.executeUpdate();
         } catch (SQLException e) {
             System.err.println("Ошибка удаления: " + e.getMessage());
@@ -115,7 +102,6 @@ public class VacancyRepository {
         }
     }
 
-    // Общее количество вакансий в базе
     public int count() {
         String sql = "SELECT COUNT(*) FROM vacancies";
         try (Statement stmt = connection.createStatement();
@@ -127,7 +113,6 @@ public class VacancyRepository {
         }
     }
 
-    // Вспомогательный метод: запрос без параметров
     private List<Vacancy> runQuery(String sql) {
         List<Vacancy> result = new ArrayList<>();
         try (Statement stmt = connection.createStatement();
@@ -139,7 +124,6 @@ public class VacancyRepository {
         return result;
     }
 
-    // Маппинг: одна строка из ResultSet → один объект Vacancy
     private Vacancy mapRow(ResultSet rs) throws SQLException {
         Vacancy v = new Vacancy();
         v.setId(rs.getLong("id"));
@@ -147,7 +131,6 @@ public class VacancyRepository {
         v.setCompany(rs.getString("company"));
         v.setCity(rs.getString("city"));
 
-        // getInt() возвращает 0 для NULL, поэтому используем wasNull()
         int salaryFrom = rs.getInt("salary_from");
         v.setSalaryFrom(rs.wasNull() ? null : salaryFrom);
 

@@ -107,7 +107,6 @@ public class HhApiClient implements Parser {
         return null;
     }
 
-> Эмиль:
 private String extractCityFromDescription(String desc) {
         if (desc == null) return null;
         Pattern p = Pattern.compile("Регион:\\s*([А-Яа-яёЁ\\s-]+?)(?:\\s+Предполагаемый|$)");

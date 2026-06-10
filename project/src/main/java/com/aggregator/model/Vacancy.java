@@ -1,26 +1,20 @@
 package com.aggregator.model;
 
 import java.time.LocalDate;
-
-// Простой класс-данных. Только поля + геттеры + сеттеры.
-// Никакой логики — за логику отвечает VacancyService.
 public class Vacancy {
 
-    private Long id;           // id в базе данных (null пока не сохранён)
-    private String title;      // название вакансии
-    private String company;    // компания
-    private String city;       // город
-    private Integer salaryFrom; // Integer (не int) — чтобы можно было хранить null
+    private Long id;
+    private String title;
+    private String company;
+    private String city;
+    private Integer salaryFrom;
     private Integer salaryTo;
-    private String description; // описание
-    private String url;         // ссылка на вакансию
-    private LocalDate publishedDate; // дата публикации
-    private String source;      // откуда пришла: "hh.ru" или "habr.career"
+    private String description;
+    private String url;
+    private LocalDate publishedDate;
+    private String source;
 
-    // Пустой конструктор обязателен: парсеры делают new Vacancy() и потом вызывают сеттеры
     public Vacancy() {}
-
-    // Геттеры — читаем поля
     public Long getId()                  { return id; }
     public String getTitle()             { return title; }
     public String getCompany()           { return company; }
@@ -32,7 +26,6 @@ public class Vacancy {
     public LocalDate getPublishedDate()  { return publishedDate; }
     public String getSource()            { return source; }
 
-    // Сеттеры — заполняем поля
     public void setId(Long id)                        { this.id = id; }
     public void setTitle(String title)                { this.title = title; }
     public void setCompany(String company)            { this.company = company; }
